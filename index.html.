@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Información de visita</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 35px 15px;
+}
+.card {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 400px;
+  margin: auto;
+}
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+#datos { display: none; text-align: left; }
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>Información de visita</h2>
+<p>Esta página puede consultar tu dirección IP pública y algunos datos técnicos de tu dispositivo.</p>
+<p>La consulta es voluntaria y no se guardarán ni enviarán tus datos a terceros.</p>
+
+<button onclick="consultar()">Aceptar y consultar</button>
+
+<div id="datos">
+<h3>Tus datos técnicos</h3>
+<p id="ip">Consultando...</p>
+<p id="navegador"></p>
+<p id="pantalla"></p>
+</div>
+</div>
+
+<script>
+async function consultar() {
+  document.getElementById("datos").style.display = "block";
+
+  document.getElementById("navegador").textContent =
+    "Navegador: " + navigator.userAgent;
+
+  document.getElementById("pantalla").textContent =
+    "Pantalla: " + screen.width + " x " + screen.height;
+
+  try {
+    const respuesta = await fetch("https://api.ipify.org?format=json");
+    const datos = await respuesta.json();
+    document.getElementById("ip").textContent =
+      "IP pública: " + datos.ip;
+  } catch {
+    document.getElementById("ip").textContent =
+      "No se pudo consultar la IP.";
+  }
+}
+</script>
+
+</body>
+</html>
